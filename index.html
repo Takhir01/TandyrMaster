@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Tandyr Master: Samarkand Bakery — Playable Demo</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 25%, #3a2212 0%, #170d07 75%, #0b0603 100%);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      touch-action: none;
+      user-select: none;
+    }
+    #stage {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #game-shell {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      max-width: calc(100dvh * 9 / 16);
+      max-height: 100dvh;
+      aspect-ratio: 9 / 16;
+      background: #140b06;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(255, 210, 120, 0.14);
+      overflow: hidden;
+    }
+    @media (max-aspect-ratio: 9/16) {
+      #game-shell {
+        max-width: 100vw;
+        max-height: 100dvh;
+        width: 100vw;
+        height: 100dvh;
+        box-shadow: none;
+      }
+    }
+    #unity-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      background: #140b06;
+      touch-action: none;
+    }
+    #preloader {
+      position: absolute;
+      inset: 0;
+      background: #140b06 url("poster.jpg") center center / cover no-repeat;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      padding: 0 28px 46px;
+      z-index: 10;
+      transition: opacity 0.35s ease;
+    }
+    #preloader.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .load-box {
+      width: 100%;
+      max-width: 340px;
+      background: rgba(18, 10, 5, 0.84);
+      border: 2px solid rgba(255, 206, 92, 0.65);
+      border-radius: 18px;
+      padding: 14px 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(6px);
+    }
+    .load-label {
+      color: #fff3d6;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      text-align: center;
+      margin-bottom: 10px;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+    }
+    .bar-track {
+      width: 100%;
+      height: 14px;
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+    .bar-fill {
+      width: 0%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #ff9d1c 0%, #ffd84a 60%, #43d668 100%);
+      transition: width 0.15s ease-out;
+    }
+  </style>
+</head>
+<body>
+  <div id="stage">
+    <div id="game-shell">
+      <canvas id="unity-canvas" tabindex="-1"></canvas>
+      <div id="preloader">
+        <div class="load-box">
+          <div class="load-label" id="load-text">Loading Samarkand Bakery... 0%</div>
+          <div class="bar-track"><div class="bar-fill" id="bar-fill"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="Build/webgl-deploy.loader.js"></script>
+  <script>
+    (function () {
+      var canvas = document.querySelector("#unity-canvas");
+      var preloader = document.querySelector("#preloader");
+      var barFill = document.querySelector("#bar-fill");
+      var loadText = document.querySelector("#load-text");
+
+      var config = {
+        dataUrl: "Build/webgl-deploy.data.unityweb",
+        frameworkUrl: "Build/webgl-deploy.framework.js.unityweb",
+        codeUrl: "Build/webgl-deploy.wasm.unityweb",
+        streamingAssetsUrl: "StreamingAssets",
+        companyName: "Takhir Islamov",
+        productName: "Tandyr Master",
+        productVersion: "1.0",
+        matchWebGLToCanvasSize: true,
+        devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2)
+      };
+
+      createUnityInstance(canvas, config, function (progress) {
+        var pct = Math.round(progress * 100);
+        barFill.style.width = pct + "%";
+        loadText.textContent = "Loading Samarkand Bakery... " + pct + "%";
+      }).then(function () {
+        preloader.classList.add("hidden");
+        setTimeout(function () { preloader.style.display = "none"; }, 400);
+      }).catch(function (err) {
+        loadText.textContent = "Load error: " + err;
+        console.error(err);
+      });
+    })();
+  </script>
+</body>
+</html>
