@@ -142,6 +142,42 @@
     }
     @keyframes dragSlide { 0%,100% { transform: translateX(-28px); } 50% { transform: translateX(28px); } }
 
+    /* Finale Banner & Panicked Talking Baker Comic Bubble */
+    #finale-banner {
+      position: absolute; top: 70px; left: 50%; transform: translateX(-50%);
+      background: linear-gradient(180deg, #32cf5b, #178d36);
+      border: 3px solid #fff; border-radius: 999px;
+      padding: 7px 14px; color: #fff; font-weight: 900; font-size: 13px;
+      letter-spacing: 0.3px; white-space: nowrap; max-width: 92%;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.65);
+      box-shadow: 0 8px 22px rgba(0,0,0,0.48);
+      display: none; z-index: 17; pointer-events: none;
+    }
+    #finale-banner.warn {
+      background: linear-gradient(180deg, #ff4747, #c21812);
+      animation: bannerPulse 0.7s ease-in-out infinite;
+    }
+    @keyframes bannerPulse { 0%,100% { transform: translateX(-50%) scale(1); } 50% { transform: translateX(-50%) scale(1.04); } }
+    #baker-talk-box {
+      position: absolute; top: 13%; left: 50%; transform: translateX(-50%);
+      width: 88%; max-width: 336px;
+      background: #fffdf7; border: 3.5px solid #241811; border-radius: 22px;
+      padding: 10px 14px; display: none; align-items: center; gap: 10px;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.52); z-index: 18; pointer-events: none;
+    }
+    #baker-talk-box::after {
+      content: ""; position: absolute; left: 50%; bottom: -14px; transform: translateX(-50%);
+      border-width: 14px 12px 0; border-style: solid; border-color: #241811 transparent transparent;
+    }
+    #baker-talk-emo {
+      width: 56px; height: 56px; flex-shrink: 0; border-radius: 50%;
+      background-color: #ffe8db; border: 2.5px solid #241811;
+      background-size: 800% 100%; background-repeat: no-repeat;
+    }
+    .talk-copy { display: flex; flex-direction: column; gap: 2px; }
+    .talk-main { font-weight: 900; font-size: 17px; line-height: 1.18; color: #c91e14; }
+    .talk-sub { font-weight: 800; font-size: 11px; color: #4e3b2c; letter-spacing: 0.4px; }
+
     /* Start Poster Screen */
     #start-overlay {
       position: absolute; inset: 0; z-index: 20;
@@ -210,7 +246,7 @@
           <div class="pill" id="carry-pill"><span id="carry-ico">🌾</span> <span id="carry-val">0/5</span></div>
         </div>
         <div class="hud-right">
-          <div class="pill" id="goal-pill">🫓 <span id="goal-val">0/36</span></div>
+          <div class="pill" id="goal-pill">🫓 <span id="goal-val">0/100</span></div>
           <div class="pill" id="cash-pill">💵 <span id="cash-val">0</span></div>
         </div>
       </div>
@@ -219,6 +255,14 @@
       <div id="edge-arrow"><svg viewBox="0 0 24 24"><path d="M12 3l8 11h-5v7H9v-7H4z"/></svg></div>
       <div id="intro-shock"><div class="cust-emo" id="intro-shock-emo"></div></div>
       <div id="intro-cap">OH NO!!</div>
+      <div id="finale-banner">🏛️ CHAYKHANA OPENED!</div>
+      <div id="baker-talk-box">
+        <div id="baker-talk-emo"></div>
+        <div class="talk-copy">
+          <div class="talk-main">HURRY! FEED EVERYONE!! 🫓🍵</div>
+          <div class="talk-sub">100+ NEW HUNGRY GUESTS!</div>
+        </div>
+      </div>
 
       <div id="joy-base"><div id="joy-knob"></div></div>
       <div id="tut-hand">
@@ -237,13 +281,13 @@
         <div class="win-card">
           <div class="win-trophy">🏆</div>
           <div class="win-title">WIN!</div>
-          <div class="win-sub">ALL GUESTS FED &amp; CHAYKHANA OPENED!<br/>BY TAKHIR ISLAMOV</div>
+          <div class="win-sub">100 GUESTS FED &amp; CHAYKHANA OPENED!<br/>BY TAKHIR ISLAMOV</div>
           <button class="btn-linkedin" id="cta-linkedin"><span class="li-badge">in</span> MY LINKEDIN</button>
           <button class="btn-keep" id="btn-keep">KEEP PLAYING</button>
         </div>
       </div>
     </div>
   </div>
-  <script src="app.js?v=8"></script>
+  <script src="app.js?v=9"></script>
 </body>
 </html>
