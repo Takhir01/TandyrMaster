@@ -1,6 +1,6 @@
-# Tandyr Master: Samarkand Bakery — Playable Ad v2 (≤ 5 MB)
+# Tandyr Master: Samarkand Bakery (Playable Demo)
 
-Ultra-lightweight Three.js WebGL2 Playable Ad build (`< 4.5 MB` total, MRAID-compatible).
+Original 3D Uzbek Idle Arcade playable demo built in Unity 6 URP.
 
-- **Play Online:** https://takhir01.github.io/TandyrMaster/
-- **Creator:** Takhir Islamov ([LinkedIn](https://www.linkedin.com/in/takhir-islamov-6ba018210))
+- **Creator:** Takhir Islamov
+- **LinkedIn:** https://www.linkedin.com/in/takhir-islamov-6ba018210

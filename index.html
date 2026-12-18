@@ -3,236 +3,149 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Tandyr Master: Samarkand Bakery — Playable Ad</title>
+  <title>Tandyr Master: Samarkand Bakery — Playable Demo</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     html, body {
-      width: 100%; height: 100%; overflow: hidden;
-      background: radial-gradient(circle at 50% 25%, #2b4a22 0%, #142410 75%, #091107 100%);
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 25%, #3a2212 0%, #170d07 75%, #0b0603 100%);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       touch-action: none;
+      user-select: none;
     }
-    #stage { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+    #stage {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
     #game-shell {
-      position: relative; width: 100%; height: 100%;
-      max-width: calc(100dvh * 9 / 16); max-height: 100dvh; aspect-ratio: 9 / 16;
-      background: #74b857; overflow: hidden;
-      box-shadow: 0 24px 80px rgba(0,0,0,0.72), 0 0 0 1px rgba(255,255,255,0.14);
+      position: relative;
+      width: 100%;
+      height: 100%;
+      max-width: calc(100dvh * 9 / 16);
+      max-height: 100dvh;
+      aspect-ratio: 9 / 16;
+      background: #140b06;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(255, 210, 120, 0.14);
+      overflow: hidden;
     }
     @media (max-aspect-ratio: 9/16) {
-      #game-shell { max-width: 100vw; width: 100vw; height: 100dvh; box-shadow: none; }
+      #game-shell {
+        max-width: 100vw;
+        max-height: 100dvh;
+        width: 100vw;
+        height: 100dvh;
+        box-shadow: none;
+      }
     }
-    #gl-canvas { width: 100%; height: 100%; display: block; touch-action: none; }
-
-    /* Tile Survive!-style Clean Top HUD */
-    #top-hud {
-      position: absolute; top: max(14px, env(safe-area-inset-top)); left: 14px; right: 14px;
-      display: none; justify-content: space-between; align-items: center;
-      pointer-events: none; z-index: 10; gap: 8px;
+    #unity-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      background: #140b06;
+      touch-action: none;
     }
-    .hud-left { display: flex; gap: 8px; align-items: center; }
-    .hud-right { display: flex; gap: 8px; align-items: center; }
-    #sound-btn {
-      pointer-events: auto; cursor: pointer;
-      width: 40px; height: 40px; border-radius: 50%;
-      background: rgba(255,252,245,0.92); border: 2px solid #2b241d;
-      color: #2b241d; font-size: 17px; display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.28);
+    #preloader {
+      position: absolute;
+      inset: 0;
+      background: #140b06 url("poster.jpg") center center / cover no-repeat;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      padding: 0 28px 46px;
+      z-index: 10;
+      transition: opacity 0.35s ease;
     }
-    .pill {
-      background: #fffcf5; border: 2.5px solid #2b241d; border-radius: 999px;
-      padding: 5px 14px; color: #1e242b; font-weight: 900; font-size: 18px;
-      display: inline-flex; align-items: center; gap: 6px;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.28);
-      transition: transform 0.12s ease;
+    #preloader.hidden {
+      opacity: 0;
+      pointer-events: none;
     }
-    #carry-pill { display: none; font-size: 16px; padding: 5px 12px; }
-    #cash-pill { color: #178637; }
-
-    /* World-space Floating Labels & Off-Screen Edge Arrow */
-    #labels-layer { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 6; }
-    .st-badge {
-      position: absolute; transform: translate(-50%, -50%);
-      background: rgba(255,253,248,0.96); color: #1b222c;
-      border: 2px solid #232a35; border-radius: 999px;
-      padding: 2px 9px; font-weight: 900; font-size: 12px; white-space: nowrap;
-      box-shadow: 0 3px 8px rgba(0,0,0,0.28);
-      display: inline-flex; align-items: center; gap: 4px;
+    .load-box {
+      width: 100%;
+      max-width: 340px;
+      background: rgba(18, 10, 5, 0.84);
+      border: 2px solid rgba(255, 206, 92, 0.65);
+      border-radius: 18px;
+      padding: 14px 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(6px);
     }
-    .cust-bub {
-      position: absolute; transform: translate(-50%, -50%);
-      width: 34px; height: 34px; border-radius: 50%;
-      background: #fffdf7; border: 2px solid #222;
-      box-shadow: 0 3px 8px rgba(0,0,0,0.3);
-      display: flex; align-items: center; justify-content: center;
+    .load-label {
+      color: #fff3d6;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      text-align: center;
+      margin-bottom: 10px;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
     }
-    .cust-bub.angry { background: #ffd0d0; border-color: #d92b2b; }
-    .cust-emo {
-      width: 22px; height: 22px; background-size: 800% 100%; background-repeat: no-repeat;
+    .bar-track {
+      width: 100%;
+      height: 14px;
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.16);
     }
-    .cust-tag {
-      position: absolute; right: -8px; bottom: -5px;
-      background: #fff; color: #1b222c; border: 1.5px solid #222;
-      border-radius: 999px; padding: 1px 5px; font-size: 10px; font-weight: 900;
-    }
-    .cust-bub.angry .cust-tag { background: #e63939; color: #fff; }
-    .float-pop {
-      position: absolute; transform: translate(-50%, -50%);
-      font-weight: 900; font-size: 20px; color: #36e864;
-      text-shadow: 0 2px 4px rgba(0,0,0,0.85); pointer-events: none;
-    }
-    #edge-arrow {
-      position: absolute; width: 42px; height: 42px; border-radius: 50%;
-      background: linear-gradient(180deg, #ffe052, #f59f00);
-      border: 2.5px solid #fff; box-shadow: 0 4px 14px rgba(0,0,0,0.45);
-      display: none; align-items: center; justify-content: center;
-      transform: translate(-50%, -50%); z-index: 11; pointer-events: none;
-    }
-    #edge-arrow svg { width: 24px; height: 24px; fill: #2b1d07; }
-
-    /* Intro Cinematic Overlay (Snappy 1.5s Hook) */
-    #intro-shock {
-      position: absolute; left: 50%; top: 22%; transform: translate(-50%, -50%);
-      width: 96px; height: 96px; border-radius: 50%;
-      background: #fffaf0; border: 4px solid #222;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.45);
-      display: none; align-items: center; justify-content: center; z-index: 12; pointer-events: none;
-    }
-    #intro-shock .cust-emo { width: 64px; height: 64px; }
-    #intro-cap {
-      position: absolute; left: 50%; bottom: 13%; transform: translateX(-50%);
-      background: linear-gradient(180deg, #ff4747, #bd1d1d);
-      border: 3px solid #fff; border-radius: 999px; padding: 9px 24px;
-      color: #fff; font-weight: 900; font-size: 20px; letter-spacing: 0.5px;
-      text-shadow: 0 2px 4px rgba(0,0,0,0.7); white-space: nowrap;
-      box-shadow: 0 8px 22px rgba(0,0,0,0.5); display: none; z-index: 12; pointer-events: none;
-    }
-
-    /* Virtual Joystick & Drag Tutorial */
-    #joy-base {
-      position: absolute; width: 92px; height: 92px; border-radius: 50%;
-      border: 3px solid rgba(255,255,255,0.65); background: rgba(255,255,255,0.16);
-      transform: translate(-50%, -50%); display: none; pointer-events: none; z-index: 9;
-    }
-    #joy-knob {
-      position: absolute; left: 50%; top: 50%; width: 40px; height: 40px;
-      border-radius: 50%; background: rgba(255,216,74,0.94); border: 2px solid #fff;
-      transform: translate(-50%, -50%); box-shadow: 0 3px 8px rgba(0,0,0,0.4);
-    }
-    #tut-hand {
-      position: absolute; left: 50%; bottom: 17%; transform: translateX(-50%);
-      display: none; flex-direction: column; align-items: center; gap: 6px;
-      pointer-events: none; z-index: 9;
-    }
-    .hand-icon { font-size: 40px; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.55)); animation: dragSlide 1.3s ease-in-out infinite; }
-    .hand-pill {
-      background: rgba(255,255,255,0.96); color: #1d232d; border-radius: 999px;
-      padding: 5px 15px; font-weight: 900; font-size: 13px; border: 2px solid #222;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
-    }
-    @keyframes dragSlide { 0%,100% { transform: translateX(-28px); } 50% { transform: translateX(28px); } }
-
-    /* Start Poster Screen */
-    #start-overlay {
-      position: absolute; inset: 0; z-index: 20;
-      background: #140b06 url("assets/poster.webp") center center / cover no-repeat;
-      display: flex; flex-direction: column; justify-content: flex-end; align-items: center;
-      padding: 0 24px 44px; transition: opacity 0.28s ease;
-    }
-    #start-overlay.fade { opacity: 0; pointer-events: none; }
-    #start-btn {
-      width: 72%; max-width: 260px; padding: 14px 20px; border-radius: 999px;
-      background: linear-gradient(180deg, #38dc62 0%, #169438 100%);
-      border: 3px solid #ffd84a; color: #fff; font-weight: 900; font-size: 28px;
-      letter-spacing: 1px; cursor: pointer;
-      text-shadow: 0 2px 4px rgba(0,0,0,0.75);
-      box-shadow: 0 10px 26px rgba(0,0,0,0.65), inset 0 2px 0 rgba(255,255,255,0.45);
-      animation: btnPulse 1.5s ease-in-out infinite;
-    }
-    #start-btn:disabled { opacity: 0.72; animation: none; cursor: wait; }
-    .credit-line { margin-top: 12px; color: rgba(255,242,210,0.92); font-size: 11px; font-weight: 800; letter-spacing: 0.8px; text-shadow: 0 1px 3px #000; }
-    @keyframes btnPulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.05); } }
-
-    /* WIN! LinkedIn End-Card */
-    #win-overlay {
-      position: absolute; inset: 0; z-index: 25;
-      background: rgba(12,8,5,0.72); backdrop-filter: blur(4px);
-      display: none; align-items: center; justify-content: center; padding: 24px;
-    }
-    .win-card {
-      width: 100%; max-width: 340px; border-radius: 26px; padding: 26px 22px;
-      background: linear-gradient(180deg, #232832 0%, #11151b 100%);
-      border: 3px solid #ffd84a; text-align: center;
-      box-shadow: 0 18px 50px rgba(0,0,0,0.8);
-    }
-    .win-trophy { font-size: 56px; line-height: 1; margin-bottom: 6px; }
-    .win-title { font-size: 42px; font-weight: 900; color: #ffd84a; text-shadow: 0 3px 6px rgba(0,0,0,0.8); }
-    .win-sub { color: #f2f4f8; font-size: 14px; font-weight: 800; margin: 6px 0 20px; line-height: 1.4; }
-    .btn-linkedin {
-      width: 100%; padding: 14px 16px; border-radius: 16px; cursor: pointer;
-      background: linear-gradient(180deg, #167ee6 0%, #06458c 100%);
-      border: 2px solid #9ad0ff; color: #fff; font-weight: 900; font-size: 20px;
-      display: flex; align-items: center; justify-content: center; gap: 10px;
-      box-shadow: 0 8px 20px rgba(10,102,194,0.55); margin-bottom: 12px;
-    }
-    .li-badge { background: #fff; color: #0a66c2; font-weight: 900; padding: 2px 7px; border-radius: 6px; font-size: 17px; }
-    .btn-keep {
-      width: 72%; padding: 10px 14px; border-radius: 14px; cursor: pointer;
-      background: linear-gradient(180deg, #2fd45a, #178e37);
-      border: 2px solid #c7ffd3; color: #fff; font-weight: 900; font-size: 14px;
-    }
-    #float-li {
-      position: absolute; right: 14px; bottom: 18px; z-index: 15; display: none;
-      padding: 8px 14px; border-radius: 999px; cursor: pointer;
-      background: linear-gradient(180deg, #167ee6, #06458c); border: 2px solid #9ad0ff;
-      color: #fff; font-weight: 900; font-size: 13px; box-shadow: 0 4px 14px rgba(0,0,0,0.45);
+    .bar-fill {
+      width: 0%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #ff9d1c 0%, #ffd84a 60%, #43d668 100%);
+      transition: width 0.15s ease-out;
     }
   </style>
 </head>
 <body>
   <div id="stage">
     <div id="game-shell">
-      <canvas id="gl-canvas"></canvas>
-
-      <div id="top-hud">
-        <div class="hud-left">
-          <button id="sound-btn" aria-label="Toggle Sound">🔊</button>
-          <div class="pill" id="carry-pill"><span id="carry-ico">🌾</span> <span id="carry-val">0/5</span></div>
-        </div>
-        <div class="hud-right">
-          <div class="pill" id="cash-pill">💵 <span id="cash-val">0</span></div>
-        </div>
-      </div>
-
-      <div id="labels-layer"></div>
-      <div id="edge-arrow"><svg viewBox="0 0 24 24"><path d="M12 3l8 11h-5v7H9v-7H4z"/></svg></div>
-      <div id="intro-shock"><div class="cust-emo" id="intro-shock-emo"></div></div>
-      <div id="intro-cap">OH NO!!</div>
-
-      <div id="joy-base"><div id="joy-knob"></div></div>
-      <div id="tut-hand">
-        <div class="hand-icon">👆</div>
-        <div class="hand-pill">DRAG TO MOVE</div>
-      </div>
-
-      <button id="float-li">in LINKEDIN</button>
-
-      <div id="start-overlay">
-        <button id="start-btn" disabled>LOADING...</button>
-        <div class="credit-line">PLAYABLE DEMO • TAKHIR ISLAMOV</div>
-      </div>
-
-      <div id="win-overlay">
-        <div class="win-card">
-          <div class="win-trophy">🏆</div>
-          <div class="win-title">WIN!</div>
-          <div class="win-sub">ALL UPGRADES COMPLETE!<br/>BY TAKHIR ISLAMOV</div>
-          <button class="btn-linkedin" id="cta-linkedin"><span class="li-badge">in</span> MY LINKEDIN</button>
-          <button class="btn-keep" id="btn-keep">KEEP PLAYING</button>
+      <canvas id="unity-canvas" tabindex="-1"></canvas>
+      <div id="preloader">
+        <div class="load-box">
+          <div class="load-label" id="load-text">Loading Samarkand Bakery... 0%</div>
+          <div class="bar-track"><div class="bar-fill" id="bar-fill"></div></div>
         </div>
       </div>
     </div>
   </div>
-  <script src="app.js"></script>
+
+  <script src="Build/webgl-deploy.loader.js"></script>
+  <script>
+    (function () {
+      var canvas = document.querySelector("#unity-canvas");
+      var preloader = document.querySelector("#preloader");
+      var barFill = document.querySelector("#bar-fill");
+      var loadText = document.querySelector("#load-text");
+
+      var config = {
+        dataUrl: "Build/webgl-deploy.data.unityweb",
+        frameworkUrl: "Build/webgl-deploy.framework.js.unityweb",
+        codeUrl: "Build/webgl-deploy.wasm.unityweb",
+        streamingAssetsUrl: "StreamingAssets",
+        companyName: "Takhir Islamov",
+        productName: "Tandyr Master",
+        productVersion: "1.0",
+        matchWebGLToCanvasSize: true,
+        devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2)
+      };
+
+      createUnityInstance(canvas, config, function (progress) {
+        var pct = Math.round(progress * 100);
+        barFill.style.width = pct + "%";
+        loadText.textContent = "Loading Samarkand Bakery... " + pct + "%";
+      }).then(function () {
+        preloader.classList.add("hidden");
+        setTimeout(function () { preloader.style.display = "none"; }, 400);
+      }).catch(function (err) {
+        loadText.textContent = "Load error: " + err;
+        console.error(err);
+      });
+    })();
+  </script>
 </body>
 </html>
