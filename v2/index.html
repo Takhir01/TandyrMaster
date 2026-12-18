@@ -47,6 +47,8 @@
       transition: transform 0.12s ease;
     }
     #carry-pill { display: none; font-size: 16px; padding: 5px 12px; }
+    #goal-pill { color: #c94a18; font-size: 16px; padding: 5px 12px; }
+    #goal-pill.done { background: #29c853; color: #fff; border-color: #fff; }
     #cash-pill { color: #178637; }
 
     /* World-space Floating Labels & Off-Screen Edge Arrow */
@@ -200,6 +202,7 @@
           <div class="pill" id="carry-pill"><span id="carry-ico">🌾</span> <span id="carry-val">0/5</span></div>
         </div>
         <div class="hud-right">
+          <div class="pill" id="goal-pill">🫓 <span id="goal-val">0/16</span></div>
           <div class="pill" id="cash-pill">💵 <span id="cash-val">0</span></div>
         </div>
       </div>
@@ -226,7 +229,7 @@
         <div class="win-card">
           <div class="win-trophy">🏆</div>
           <div class="win-title">WIN!</div>
-          <div class="win-sub">ALL UPGRADES COMPLETE!<br/>BY TAKHIR ISLAMOV</div>
+          <div class="win-sub">ALL GUESTS FED &amp; CHAYKHANA OPENED!<br/>BY TAKHIR ISLAMOV</div>
           <button class="btn-linkedin" id="cta-linkedin"><span class="li-badge">in</span> MY LINKEDIN</button>
           <button class="btn-keep" id="btn-keep">KEEP PLAYING</button>
         </div>
